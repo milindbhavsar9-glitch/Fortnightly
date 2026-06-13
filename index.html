@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortnightly KM & Shift Report Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card hero">
+      <div class="brand-header">
+        <img class="logo" src="libracare-logo.png" alt="LibraCare Logo">
+        <div>
+          <p class="eyebrow">Fortnightly reporting</p>
+          <h1>Fortnightly KM &amp; Shift Report Generator</h1>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Staff name
+          <input id="staffName" type="text" value="Milind" autocomplete="name">
+        </label>
+
+        <label>
+          Start date
+          <input id="startDate" type="date">
+        </label>
+
+        <label>
+          End date
+          <input id="endDate" type="date">
+        </label>
+
+        <button id="generateBtn" class="btn primary" type="button">Generate Table</button>
+      </div>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="summary-grid" aria-label="Report summary">
+      <div class="summary-card">
+        <span>Total Hours</span>
+        <strong id="totalHours">0</strong>
+      </div>
+      <div class="summary-card">
+        <span>Total Shifts</span>
+        <strong id="totalShifts">0</strong>
+      </div>
+      <div class="summary-card wide">
+        <span>Report Period</span>
+        <strong id="reportPeriod">Not selected</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>Shift Table</h2>
+          <p>Enter each client shift, travel notes, hours, and shift notes.</p>
+        </div>
+        <div class="button-row">
+          <button id="addRowBtn" class="btn secondary" type="button">Add Row at End</button>
+          <button id="sampleBtn" class="btn info" type="button">Load Sample</button>
+          <button id="clearBtn" class="btn danger" type="button">Clear All</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Day</th>
+              <th>Client</th>
+              <th>KM</th>
+              <th>KM Notes</th>
+              <th>Hours</th>
+              <th>Add Row Below</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="shiftRows">
+            <tr class="empty-row">
+              <td colspan="8">Select a start and end date, then generate the table.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>Preview Report</h2>
+          <p>Prepare, copy, print, or download a clean text version of the report.</p>
+        </div>
+        <div class="button-row">
+          <button id="copyBtn" class="btn secondary" type="button">Select All</button>
+          <button id="printBtn" class="btn info" type="button">Print / Save as PDF</button>
+          <button id="csvBtn" class="btn secondary" type="button">Download as CSV</button>
+        </div>
+      </div>
+
+      <div class="preview-shell">
+        <img class="preview-watermark" src="libracare-logo.png" alt="LibraCare Logo">
+        <pre id="previewBox" class="preview-box">Your prepared report will appear here.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
